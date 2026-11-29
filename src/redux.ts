@@ -1,7 +1,6 @@
 import type { AnswerSearch } from "./types";
 import { searchCity } from "./API/SearchCity";
 import { createAppSlice } from "./createAppSlice";
- 
 
 const initialState: AnswerSearch= {
     data: [],
@@ -39,16 +38,24 @@ export const citySlices= createAppSlice({
                 rejected : (state, action)=> { 
                     state.status.error= true
                     state.status.searched= false
-                    state.status.errorMessage ??= action.payload
+                    state.status.errorMessage ??= action.payload ?? null
                 },
                 settled: (state)=>{
                     state.status.loading= false
+                },
+                options: {
+                    condition: (BookName, thunkApi)=>{
+                        const state= thunkApi.getState() as {citiesState: AnswerSearch}
+                        if(!BookName){
+                            return false
+                        }
+                        return !state.citiesState.status.loading
+                    }
                 }
             }
         )
     })
 })
-
 export default citySlices.reducer
 export const {searchFetch}= citySlices.actions
 

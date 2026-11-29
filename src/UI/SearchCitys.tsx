@@ -24,6 +24,7 @@ export function SearchCitys() {
         placeholder="пример: Belgorod"
       />
       <Button
+      disabled= {loading}
         onClick={() => { 
           getCitys();
         }}
