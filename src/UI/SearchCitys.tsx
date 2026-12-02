@@ -3,6 +3,7 @@ import { TextField, Button } from "@mui/material";
 import { searchFetch } from "../redux";
 import { CitysGet } from "./Citys";
 import { useAppDispatch, useAppSelector } from "../types";
+import { ErrorMess } from "./ErrorMessage";
 
 export function SearchCitys() {
   const dispatch = useAppDispatch();
@@ -34,7 +35,7 @@ export function SearchCitys() {
         искать город
       </Button>
       {searched && <CitysGet />}
-      {errorMessage && <h1 style={{ color: "red" }}>{errorMessage}</h1>}
+      <ErrorMess message={errorMessage}/>
       {loading && <h1>загрузка</h1>}
     </>
   );
