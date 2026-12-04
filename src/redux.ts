@@ -1,7 +1,7 @@
 import type { AnswerSearch } from "./types";
 import { searchCity } from "./API/SearchCity";
 import { createAppSlice } from "./createAppSlice";
-
+import { hundleErrorMessage } from "./API/hundleErrorMessage";
 const initialState: AnswerSearch= {
     data: [],
     status: {
@@ -21,7 +21,7 @@ export const citySlices= createAppSlice({
                 const answer= await searchCity(nameCity)
                 return answer
                 } catch {
-                    return(thunkApi.rejectWithValue('ошибка получения городов с сервера'))
+                    return hundleErrorMessage(thunkApi, 'ошибка получения городов с сервера')
                 }
             }, {
                 pending: (state)=> {            
