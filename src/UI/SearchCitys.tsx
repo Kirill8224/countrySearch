@@ -1,18 +1,19 @@
-import { useState } from "react";
+
 import { TextField, Button } from "@mui/material";
 import { searchFetch } from "../redux";
 import { useAppDispatch, useAppSelector } from "../types";
 import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
 
 export function SearchCitys() {
   const dispatch = useAppDispatch();
-  const [nameCity, setNameCity] = useState<string>("");
   const loading = useAppSelector((state) => state.citiesState.status.loading);
   const navigate= useNavigate()
-  async function getCitys() {
+  const {register, handleSubmit}= useForm<{city: string}>()
+  async function getCitys(data: {city: string}) {
     try{
-    await dispatch(searchFetch(nameCity)).unwrap();
-    navigate(`/cities/${nameCity}`)
+    await dispatch(searchFetch(data.city)).unwrap();
+    navigate(`/cities/${data.city}`)
   }
     catch{
       navigate(`/error`)
@@ -20,24 +21,20 @@ export function SearchCitys() {
   }
   return (
     <>
-      <TextField
-        onChange={(e) => {
-          setNameCity(e.target.value);
-        }}
+    <form action="" onSubmit={handleSubmit(getCitys)}>
+      <TextField {...register('city')}
         sx={{ m: 1 }}
         label="название города"
         placeholder="пример: Belgorod"
       />
-      <Button
+      <Button type="submit"
       disabled= {loading}
-        onClick={() => { 
-          getCitys();
-        }}
         variant="contained"
         color="success"
       >
         искать город
       </Button>
+      </form>
       {loading && <h1>загрузка</h1>}
     </>
   );

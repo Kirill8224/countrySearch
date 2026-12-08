@@ -9,7 +9,7 @@ function App() {
   const errorMessage = useAppSelector((state) => state.citiesState.status.errorMessage);
   return (
     <>
-    <NavLink to={'/'}>на главеую</NavLink>
+    <NavLink to={'/'}>на главную</NavLink>
       <Routes>
         <Route path="/" element= {<SearchCitys />}></Route>
         <Route path="/error" element={<ErrorMess message={errorMessage}/>}></Route>
