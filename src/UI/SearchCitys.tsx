@@ -15,13 +15,17 @@ export function SearchCitys() {
   const citySchema= z.string().min(2).max(51)
   async function getCitys(data: {city: string}) {
     try{
-      citySchema.parse(data.city)
-    await dispatch(searchFetch(data.city)).unwrap();
-    navigate(`/cities/${data.city}`)
+    const res=  citySchema.safeParse(data.city)
+    if(res.success){
+      await dispatch(searchFetch(data.city)).unwrap();
+      navigate(`/cities/${data.city}`)}
+    else{alert(`название должно быть от 2 до 52 символов (${res.error.issues[0].message})`)
+      console.dir(res.error)
+    }
   }
     catch{
       navigate(`/error`)
-      dispatch(getError('название должно быть от 2 до 52 символов'))
+      dispatch(getError('ошибка отправки на сервер'))
     }
   }
   return (
