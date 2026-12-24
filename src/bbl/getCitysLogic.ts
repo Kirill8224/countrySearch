@@ -1,7 +1,7 @@
 import type { NavigateFunction } from "react-router-dom";
 import type { AppDispath } from "../API/store";
-import { getError } from "../redux";
-import { searchFetch } from "../redux";
+import { getError } from "./citysSlices";
+import { searchFetch } from "./citysSlices";
 
 export   async function getCitys(data: {city: string}, dispatch: AppDispath, navigate: NavigateFunction) {
     try{

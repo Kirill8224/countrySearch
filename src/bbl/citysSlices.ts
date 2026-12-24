@@ -1,7 +1,7 @@
-import type { AnswerSearch } from "./types";
-import { searchCity } from "./API/SearchCity";
-import { createAppSlice } from "./createAppSlice";
-import { hundleErrorMessage } from "./API/hundleErrorMessage";
+import type { AnswerSearch } from "../types";
+import { searchCity } from "../API/SearchCity";
+import { createAppSlice } from "../createAppSlice";
+import { hundleErrorMessage } from "../API/hundleErrorMessage";
 import type { PayloadAction } from "@reduxjs/toolkit";
 const initialState: AnswerSearch= {
     data: [],
@@ -30,7 +30,9 @@ export const citySlices= createAppSlice({
                 } catch {
                     return hundleErrorMessage(thunkApi, 'ошибка получения городов с сервера')
                 }
-            }, {
+            },
+
+             {
                 pending: (state)=> {            
                     state.status.loading= true
                     state.status.error= false
@@ -51,9 +53,9 @@ export const citySlices= createAppSlice({
                     state.status.loading= false
                 },
                 options: {
-                    condition: (BookName, thunkApi)=>{
+                    condition: (CityName, thunkApi)=>{
                         const state= thunkApi.getState() as {citiesState: AnswerSearch}
-                        if(!BookName){
+                        if(!CityName){
                             return false
                         }
                         return !state.citiesState.status.loading

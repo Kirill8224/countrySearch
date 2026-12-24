@@ -1,8 +1,10 @@
 import { configureStore } from "@reduxjs/toolkit";
-import cityRedux from "../redux";
+import cityRedux from "../bbl/citysSlices";
+import  authSlice from "../bbl/authSice";
 export const store= configureStore({
     reducer: {
-        citiesState: cityRedux
+        citiesState: cityRedux,
+        authState: authSlice
     }}
 )
 export type RootState= ReturnType<typeof store.getState>

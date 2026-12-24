@@ -5,7 +5,7 @@ import { SetCity } from "./City";
 import { millionPlusCity } from "../API/selectors";
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
-import { searchFetch } from "../redux";
+import { searchFetch } from "../bbl/citysSlices";
 
 export function CitysGet(){
     const citys: CityData[]= useAppSelector((state)=>{return state.citiesState.data})

@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 import { getCitys } from "../bbl/getCitysLogic";
 import { citySchema } from "../bbl/citySchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-
 export function SearchCitys() {
   const dispatch = useAppDispatch();
   const loading = useAppSelector((state) => state.citiesState.status.loading);

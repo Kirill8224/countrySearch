@@ -1,5 +1,6 @@
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState, AppDispath } from "./API/store";
+import type { User } from '@supabase/supabase-js';
 export const useAppDispatch= useDispatch.withTypes<AppDispath>()
 export const useAppSelector= useSelector.withTypes<RootState>()
 
@@ -34,3 +35,10 @@ export type AnswerResponse= {
     count: number,
     has_more: boolean}
 }
+
+export type AuthState = {
+  user: User | null | undefined;
+  loading: boolean;
+  error: string | null;
+  registered: boolean;
+};
